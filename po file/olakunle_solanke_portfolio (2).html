@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>KUNLE SOLANKE — Data Analyst Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#070a0f;--surf:#0f1420;--surf2:#161d2e;
+  --gold:#c9a85c;--teal:#6fcfb0;
+  --text:#edeae0;--muted:#7a8ca4;--border:rgba(201,168,92,.15);
+  --ff-display:'Playfair Display',Georgia,serif;
+  --ff-body:'DM Sans',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--ff-body);font-size:16px;line-height:1.7;overflow-x:hidden}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:1rem 3rem;background:rgba(7,10,15,.9);backdrop-filter:blur(14px);border-bottom:.5px solid var(--border)}
+.nav-logo{font-family:var(--ff-display);font-size:1rem;font-weight:700;color:var(--gold);text-decoration:none;letter-spacing:.04em}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;transition:color .2s}
+.nav-links a:hover{color:var(--gold)}
+.nav-socials{display:flex;gap:.9rem}
+.nav-socials a{color:var(--muted);display:flex;transition:color .2s}
+.nav-socials a:hover{color:var(--gold)}
+
+/* HERO */
+#hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;padding:7rem 5rem 4rem;max-width:1300px;margin:0 auto}
+.hero-left{}
+.hero-eyebrow{font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);border:.5px solid var(--border);display:inline-block;padding:.35rem 1rem;border-radius:2rem;margin-bottom:1.5rem}
+.hero-name{font-family:var(--ff-display);font-size:clamp(2.8rem,5vw,5.2rem);font-weight:900;line-height:1.05;margin-bottom:1.2rem}
+.hero-name span{color:var(--gold)}
+.hero-sub{font-size:1rem;color:var(--muted);max-width:480px;margin-bottom:2rem;line-height:1.85}
+.pills{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:2.5rem}
+.pill{font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);background:rgba(111,207,176,.08);border:.5px solid rgba(111,207,176,.22);padding:.28rem .75rem;border-radius:2rem}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-gold{background:var(--gold);color:#070a0f;font-weight:500;font-size:.82rem;letter-spacing:.07em;text-transform:uppercase;padding:.8rem 1.8rem;border-radius:.2rem;text-decoration:none;transition:opacity .2s,transform .15s;display:inline-block}
+.btn-gold:hover{opacity:.85;transform:translateY(-1px)}
+.btn-ghost{border:.5px solid var(--border);color:var(--text);font-size:.82rem;letter-spacing:.07em;text-transform:uppercase;padding:.8rem 1.8rem;border-radius:.2rem;text-decoration:none;transition:border-color .2s,color .2s;display:inline-block}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+.hero-right{position:relative;display:flex;align-items:center;justify-content:center}
+.hero-photo-wrap{position:relative;width:340px;height:420px}
+.hero-photo-wrap::before{content:'';position:absolute;inset:-12px;border:.5px solid var(--border);border-radius:.5rem;z-index:0}
+.hero-photo-wrap::after{content:'';position:absolute;bottom:-20px;right:-20px;width:120px;height:120px;border:.5px solid rgba(201,168,92,.3);border-radius:.3rem;z-index:0}
+.hero-photo{width:100%;height:100%;object-fit:cover;border-radius:.35rem;position:relative;z-index:1;filter:grayscale(15%)}
+.hero-badge{position:absolute;bottom:-16px;left:-16px;background:var(--surf2);border:.5px solid var(--border);padding:.9rem 1.2rem;border-radius:.35rem;z-index:2;min-width:160px}
+.hero-badge .hb-num{font-family:var(--ff-display);font-size:2rem;font-weight:900;color:var(--gold);line-height:1}
+.hero-badge .hb-label{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+
+/* SECTIONS */
+.section-wrap{max-width:1200px;margin:0 auto;padding:6rem 2rem}
+.sect-label{font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:.6rem}
+.sect-title{font-family:var(--ff-display);font-size:clamp(2rem,3.5vw,2.8rem);font-weight:700;line-height:1.15;margin-bottom:.8rem}
+.divider{width:44px;height:1px;background:var(--gold);margin:1rem 0 3rem}
+
+/* PROJECTS */
+#projects{background:var(--surf)}
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1px;background:var(--border)}
+.p-card{background:var(--bg);padding:2rem;position:relative;overflow:hidden;transition:transform .2s}
+.p-card::before{content:'';position:absolute;top:0;left:0;width:2px;height:0;background:var(--gold);transition:height .3s ease}
+.p-card:hover::before{height:100%}
+.p-card:hover{transform:translateY(-2px)}
+.p-num{font-family:var(--ff-display);font-size:2.8rem;font-weight:900;color:rgba(201,168,92,.1);line-height:1;margin-bottom:.8rem}
+.p-tag{font-size:.63rem;letter-spacing:.18em;text-transform:uppercase;color:var(--teal);margin-bottom:.5rem}
+.p-img{width:100%;height:160px;object-fit:cover;border-radius:.2rem;margin-bottom:1rem;opacity:.85}
+.p-title{font-family:var(--ff-display);font-size:1.1rem;font-weight:700;margin-bottom:.75rem;line-height:1.3}
+.p-desc{font-size:.85rem;color:var(--muted);line-height:1.75;margin-bottom:1.2rem}
+.p-tools{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:1.3rem}
+.p-tool{font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);background:rgba(255,255,255,.04);border:.5px solid rgba(255,255,255,.1);padding:.22rem .55rem;border-radius:.2rem}
+.p-link{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);text-decoration:none;display:inline-flex;align-items:center;gap:.4rem;transition:gap .2s}
+.p-link:hover{gap:.7rem}
+.p-link::after{content:'→'}
+
+/* ABOUT */
+#about{background:var(--bg)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.about-img-wrap{position:relative}
+.about-img{width:100%;border-radius:.4rem;display:block;filter:grayscale(10%)}
+.about-cert{position:absolute;bottom:-1.5rem;right:-1.5rem;background:var(--surf2);border:.5px solid var(--border);padding:1rem 1.2rem;border-radius:.3rem;font-size:.75rem;color:var(--muted)}
+.about-cert strong{display:block;color:var(--gold);font-size:.8rem;margin-bottom:.2rem}
+.about-text p{color:var(--muted);margin-bottom:1.2rem;font-size:.93rem;line-height:1.85}
+.about-text strong{color:var(--text);font-weight:500}
+.skills-grid{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:1.5rem}
+.sk{background:var(--surf);border:.5px solid var(--border);padding:.75rem 1rem;border-radius:.2rem;font-size:.78rem;color:var(--muted);transition:border-color .2s,color .2s}
+.sk:hover{border-color:var(--gold);color:var(--text)}
+.sk::before{content:'◆ ';color:var(--gold);font-size:.5rem;vertical-align:middle}
+
+/* CERTIFICATIONS */
+#certs{background:var(--surf)}
+.cert-card{display:flex;gap:2rem;align-items:center;background:var(--bg);border:.5px solid var(--border);padding:2rem;border-radius:.35rem;max-width:700px}
+.cert-icon{width:60px;height:60px;border-radius:50%;background:rgba(201,168,92,.1);border:.5px solid var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1.5rem}
+.cert-title{font-family:var(--ff-display);font-size:1.1rem;font-weight:700;margin-bottom:.3rem}
+.cert-meta{font-size:.82rem;color:var(--muted)}
+
+/* CONTACT */
+#contact{background:var(--bg)}
+.contact-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:5rem;align-items:start}
+.c-detail{display:flex;align-items:center;gap:.8rem;margin-bottom:1.1rem;font-size:.88rem;color:var(--muted)}
+.c-detail a{color:var(--muted);text-decoration:none;transition:color .2s}
+.c-detail a:hover{color:var(--gold)}
+.c-icon{width:34px;height:34px;border:.5px solid var(--border);border-radius:.2rem;display:flex;align-items:center;justify-content:center;font-size:.85rem;color:var(--gold);flex-shrink:0}
+.c-form{display:flex;flex-direction:column;gap:.9rem}
+.c-form label{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:.3rem}
+.c-form input,.c-form textarea{width:100%;background:var(--surf);border:.5px solid rgba(255,255,255,.1);color:var(--text);font-family:var(--ff-body);font-size:.9rem;padding:.7rem 1rem;border-radius:.2rem;outline:none;transition:border-color .2s;resize:vertical}
+.c-form input:focus,.c-form textarea:focus{border-color:var(--gold)}
+.c-form input::placeholder,.c-form textarea::placeholder{color:rgba(122,140,164,.5)}
+.c-form button{background:var(--gold);color:#070a0f;font-family:var(--ff-body);font-weight:500;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;padding:.85rem 2rem;border:none;border-radius:.2rem;cursor:pointer;align-self:flex-start;transition:opacity .2s}
+.c-form button:hover{opacity:.85}
+
+/* FOOTER */
+footer{border-top:.5px solid var(--border);padding:2rem 3rem;display:flex;align-items:center;justify-content:space-between;background:var(--bg);flex-wrap:wrap;gap:1rem}
+footer p{font-size:.78rem;color:var(--muted)}
+.f-links{display:flex;gap:1.5rem}
+.f-links a{color:var(--muted);text-decoration:none;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;transition:color .2s}
+.f-links a:hover{color:var(--gold)}
+
+/* ANIMATIONS */
+.fade-up{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.fade-up.vis{opacity:1;transform:translateY(0)}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  #hero{grid-template-columns:1fr;padding:6rem 2rem 3rem;text-align:center}
+  .hero-right{display:none}
+  .about-grid,.contact-grid{grid-template-columns:1fr;gap:2.5rem}
+  nav{padding:1rem 1.5rem}
+  .nav-links{display:none}
+  footer{padding:1.5rem;flex-direction:column;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#hero" class="nav-logo">Kunle Solanke</a>
+  <ul class="nav-links">
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#certs">Certifications</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="Kunle_Solanke_Resume.pdf" target="_blank">Résumé</a></li>
+  </ul>
+  <div class="nav-socials">
+    <a href="https://github.com/kunlesolanke157-hub" target="_blank" aria-label="GitHub">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.418 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.604-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.464-1.11-1.464-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836c.85.004 1.705.115 2.504.337 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.163 22 16.418 22 12c0-5.523-4.477-10-10-10z"/></svg>
+    </a>
+    <a href="https://www.linkedin.com/in/olakunlesholanke-oluwapelumi" target="_blank" aria-label="LinkedIn">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+    </a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div id="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Data &amp; Business Analyst · Lagos, Nigeria</div>
+    <h1 class="hero-name">KUNLE SOLANKE</span></h1>
+    <p class="hero-sub">I transform raw, messy data into clear insights that help organisations make smarter decisions, save money, and grow.</p>
+    <div class="pills"
+     span><span class="pill">SQL</span><span class="pill">Excel</span><span class="pill">Power BI</span>
+      <span class="pill">Tableau</span><span class="pill">R Language</span><span class="pill">SPSS</span>
+      <span class="pill">Statistical Analysis</span><span class="pill">Power Query</span>
+      <span class="pill">Data Visualisation</span><span class="pill">Business Analysis</span>
+    </div>
+    <div class="hero-btns">
+      <a href="#projects" class="btn-gold">View Projects</a>
+      <a href="Kunle_Solanke_Resume.pdf" target="_blank" class="btn-ghost">Download Résumé</a>
+    </div>
+  </div>
+  <div class="hero-right">
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-wrap">
+    <p class="sect-label">Portfolio</p>
+    <h2 class="sect-title">Selected Projects</h2>
+    <div class="divider"></div>
+    <div class="projects-grid">
+
+      <div class="p-card fade-up">
+        <div class="p-num">01</div>
+        <p class="p-tag">Logistic Regression_DATA ANALYSIS PROJECT· Healthcare</p>
+        <img src="data:image/jpeg;base64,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" alt="Breast Cancer Analysis" class="p-img"/>
+        <h3 class="p-title">Breast Cancer Diagnostic Modelling</h3>
+        <p class="p-desc">Built a predictive model on 550 patient records narrowing 30 cell measurements to 5 key features. Achieves 94.4% accuracy, catching 90.7% of malignant tumours while correctly clearing 96.5% of benign ones — helping clinicians rule out cancer and spare patients unnecessary biopsies.</p>
+        <div class="p-tools"><span class="p-tool">Logistic Regression,SPSS and Excel</span><span class="p-tool">PCA</span><span class="p-tool">R</span><span class="p-tool">SPSS</span></div>
+        <a href="my portfolio breast cancer.pdf" class="p-link" target="_blank">View Project</a>
+      </div>
+
+      <div class="p-card fade-up">
+        <div class="p-num">02</div>
+        <p class="p-tag">Statistical Analysis · Healthcare</p>
+        <div style="width:100%;height:160px;background:rgba(111,207,176,.07);border-radius:.2rem;margin-bottom:1rem;display:flex;align-items:center;justify-content:center;font-size:2.5rem;">🫁</div>
+        <h3 class="p-title">Lung Cancer Clinical Study</h3>
+        <p class="p-desc">Comprehensive clinical study across 200+ patient records. Used Power Query for data standardisation, T-tests and Pearson Correlation to identify high-risk demographic clusters. Key finding: alcohol (r=0.81) is the #1 predictor; 60+ age group shows 100% cancer rate in the cohort.</p>
+        <div class="p-tools"><span class="p-tool">Excel</span><span class="p-tool">Power Query</span><span class="p-tool">Power Pivot</span><span class="p-tool">T-test</span></div>
+        <a href="Lung_Cancer_Clinical_Study (12).pdf" class="p-link" target="_blank">View Project</a>
+      </div>
+
+      <div class="p-card fade-up">
+        <div class="p-num">03</div>
+        <p class="p-tag">Business Analysis · Retail</p>
+        <img src="data:image/jpeg;base64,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" alt="Global Retail Analytics" class="p-img"/>
+        <h3 class="p-title">Global Retail Analytics</h3>
+        <p class="p-desc">Analysed the Deloitte Global Powers of Retailing 2017 dataset covering 250 retailers across 44 countries. Delivered the full BA lifecycle — ERD data modelling, requirements elicitation, and dashboards. Found US dominance (81 of 250), e-commerce leading CAGR at 20.8%, and structural decline of Department Stores.</p>
+        <div class="p-tools"><span class="p-tool">ERD Modelling</span><span class="p-tool">Power BI</span><span class="p-tool">Excel</span><span class="p-tool">Business Analysis</span></div>
+        <a href="GlobalRetailAnalytics.pdf" class="p-link" target="_blank">View Project</a>
+      </div>
+
+      <div class="p-card fade-up">
+        <div class="p-num">04</div>
+        <p class="p-tag">Operations Analytics · Hospitality</p>
+        <div style="width:100%;height:160px;background:rgba(201,168,92,.06);border-radius:.2rem;margin-bottom:1rem;display:flex;align-items:center;justify-content:center;font-size:2.5rem;">🍽️</div>
+        <h3 class="p-title">Restaurant Revenue &amp; Customer Analytics</h3>
+        <p class="p-desc">Data consultant role improving a restaurant's daily operations by analysing customer data. Cleaned 50 records via Power Query, tracked spend per cover and table-turn rates with Pivot Tables, then built Power BI dashboards — revealing under-30s as the top conversion segment at 54.5%.</p>
+        <div class="p-tools"><span class="p-tool">Power BI</span><span class="p-tool">Excel</span><span class="p-tool">Power Query</span><span class="p-tool">Pivot Tables</span></div>
+        <a href="Restaurant_Customer_Analytics.pdf" class="p-link" target="_blank">View Project</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-wrap">
+    <div class="about-grid">
+      <div class="about-img-wrap fade-up">
+      <div class="about-cert">
+        </div>
+      </div>
+      <div class="about-text fade-up">
+        <p class="sect-label">About</p>
+        <h2 class="sect-title">The Analyst<br/>Behind the Data</h2>
+        <div class="divider"></div>
+        <p>I am a <strong>Data and Business Analyst</strong> who bridges the gap between technical data and business strategy. I take messy, raw numbers and turn them into clear charts and actionable insights that help companies make smarter decisions, save money, and grow.</p>
+        <p>Because I speak both the language of <strong>tech and business</strong>, I can engage stakeholders effectively, automate repetitive manual reports, and find practical solutions to complex company challenges.</p>
+        <p>Based in <strong>Lagos, Nigeria</strong>, I bring a sharp eye for patterns, a passion for storytelling through data, and a commitment to analysis that actually moves the needle.</p>
+        <div class="skills-grid">
+          <div class="sk">SQL &amp; Database Management</div>
+          <div class="sk">Excel &amp; Power Query</div>
+          <div class="sk">Power BI</div>
+          <div class="sk">Tableau</div>
+          <div class="sk">R Language</div>
+          <div class="sk">SPSS</div>
+          <div class="sk">Statistical Analysis</div>
+          <div class="sk">Data Cleaning</div>
+          <div class="sk">Data Visualisation</div>
+          <div class="sk">Business Analysis</div>
+          <div class="sk">Logistic Regression</div>
+          <div class="sk">Analytical Thinking 
+
+         
+</div>
+        </div>
+        <div style="margin-top:2rem">
+          <a href="Kunle_Solanke_Resume.pdf" target="_blank" class="btn-gold">View Full Résumé</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certs">
+  <div class="section-wrap">
+    <p class="sect-label">Credentials</p>
+    <h2 class="sect-title">Certifications</h2>
+    <div class="divider"></div>
+    <div style="display:flex;flex-direction:column;gap:1rem">
+      <div class="cert-card fade-up">
+        <div class="cert-icon">🐍</div>
+        <div>
+          <div class="cert-title">Python Programming</div>
+          <div class="cert-meta">Africa Agility Micro Credential Course · May 2025 · Lagos</div>
+          <div style="margin-top:.6rem"><a href="my certificate.pdf" target="_blank" class="p-link" style="font-size:.72rem">View Certificate</a></div>
+        </div>
+      </div>
+      <div class="cert-card fade-up">
+        <div class="cert-icon">🤝</div>
+        <div>
+          <div class="cert-title">Soft Skills &amp; Personal Development</div>
+          <div class="cert-meta">Propel Nigeria · July 2025 · Lagos</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-wrap">
+    <div class="contact-grid">
+      <div class="fade-up">
+        <p class="sect-label">Get In Touch</p>
+        <h2 class="sect-title">Let's Work<br/>Together</h2>
+        <div class="divider"></div>
+        <p style="color:var(--muted);font-size:.9rem;margin-bottom:2rem;line-height:1.8">Have a project that needs data analysis, reporting, or business insights? I'd love to hear from you.</p>
+        <div class="c-detail"><div class="c-icon">📍</div><span>Lagos, Nigeria</span></div>
+        <div class="c-detail"><div class="c-icon">📞</div><a href="tel:+2348153507176">+234 815 350 7176</a></div>
+        <div class="c-detail"><div class="c-icon">✉️</div><a href="mailto:kunlesolanke157@gmail.com">kunlesolanke157@gmail.com</a></div>
+        <div class="c-detail"><div class="c-icon">💼</div><a href="https://github.com/kunlesolanke157-hub" target="_blank">github.com/kunlesolanke157-hub</a></div>
+        <div class="c-detail"><div class="c-icon">🔗</div><a href="https://www.linkedin.com/in/olakunlesholanke-oluwapelumi" target="_blank">LinkedIn Profile</a></div>
+      </div>
+      <div class="fade-up">
+        <form class="c-form" method="post" action="https://usebasin.com/f/a30b6308829d">
+          <div><label for="name">Name</label><input type="text" id="name" name="name" placeholder="Your full name" required/></div>
+          <div><label for="email">Email</label><input type="email" id="email" name="email" placeholder="your@email.com" required/></div>
+          <div><label for="message">Message</label><textarea id="message" name="message" rows="5" placeholder="Tell me about your project..."></textarea></div>
+          <button type="submit">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Olakunle Solanke Oluwapelumi. All rights reserved.</p>
+  <div class="f-links">
+    <a href="https://github.com/kunlesolanke157-hub" target="_blank">GitHub</a>
+    <a href="https://www.linkedin.com/in/olakunlesholanke-oluwapelumi" target="_blank">LinkedIn</a>
+    <a href="mailto:kunlesolanke157@gmail.com">Email</a>
+  </div>
+</footer>
+
+<script>
+const obs = new IntersectionObserver((entries)=>{
+  entries.forEach((e,i)=>{
+    if(e.isIntersecting) setTimeout(()=>e.target.classList.add('vis'),i*110);
+  });
+},{threshold:0.1});
+document.querySelectorAll('.fade-up').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
